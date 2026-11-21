@@ -1,0 +1,12 @@
+node_modules
+.output
+.nuxt
+.data
+.git
+.env
+.env.*
+!.env.example
+server/generated
+app/generated
+Dockerfile
+.dockerignore

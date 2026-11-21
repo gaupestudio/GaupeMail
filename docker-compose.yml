@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_DB: gaupemail
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d gaupemail"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-password}@db:5432/gaupemail
+      NUXT_RECV_VERIFY_TOKEN: ${NUXT_RECV_VERIFY_TOKEN:-change-me}
+      # must match the hostname/origin you open in the browser
+      NUXT_WEBAUTHN_RP_ID: ${NUXT_WEBAUTHN_RP_ID:-localhost}
+      NUXT_WEBAUTHN_RP_NAME: ${NUXT_WEBAUTHN_RP_NAME:-GaupeMail}
+      NUXT_WEBAUTHN_ORIGIN: ${NUXT_WEBAUTHN_ORIGIN:-http://localhost:3000}
+
+volumes:
+  db-data:

@@ -1,4 +1,11 @@
 export type MailFilter = 'inbox' | 'starred' | 'sent' | 'spam' | 'trash';
+export const MAIL_FILTERS: MailFilter[] = ['inbox', 'starred', 'sent', 'spam', 'trash'];
+
+// URL of a folder, or of a mail inside it: / (inbox), /spam, /spam/123, /inbox/123 …
+export function mailPath(f: MailFilter, id?: number | null) {
+  if (id) return `/${f}/${id}`;
+  return f === 'inbox' ? '/' : `/${f}`;
+}
 
 export interface Mailbox {
   id: number;

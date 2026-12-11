@@ -1,8 +1,23 @@
 <script setup lang="ts">
-import type { MailDetail, MailRow } from '~/composables/useMail';
+import { mailPath, type MailDetail, type MailFilter, type MailRow } from '~/composables/useMail';
+
+// Folder and open mail live in the URL so Back/Forward and reload work:
+// / (inbox), /starred, /sent, /spam, /trash, and /<folder>/<id> for a mail.
+// All of them share this page instance (same key), so nothing remounts.
+// (Must be a literal: Nuxt reads it at build time. Keep in sync with MAIL_FILTERS.)
+definePageMeta({ path: '/:folder(inbox|starred|sent|spam|trash)?/:id(\\d+)?', key: 'mail' });
 
 const { filter, activeMailboxId, refreshTick, loadMailboxes } = useMail();
 const { t } = useI18n();
+const route = useRoute();
+const router = useRouter();
+
+// The URL is the source of truth for the folder.
+watch(
+  () => route.params.folder,
+  (f) => (filter.value = (f as MailFilter) || 'inbox'),
+  { immediate: true },
+);
 
 const { data: mails, pending, refresh } = useAsyncData<MailRow[]>(
   'mails',
@@ -13,8 +28,30 @@ const { data: mails, pending, refresh } = useAsyncData<MailRow[]>(
   { watch: [activeMailboxId, filter, refreshTick], default: () => [], lazy: true, deep: true },
 );
 
-const selectedId = ref<number | null>(null);
-watch([activeMailboxId, filter], () => (selectedId.value = null));
+const selectedId = computed(() => {
+  const id = Number(route.params.id);
+  return Number.isInteger(id) && id > 0 ? id : null;
+});
+
+function openMail(id: number) {
+  // Mail -> mail replaces the entry, so Back always returns to the list.
+  navigateTo(mailPath(filter.value, id), { replace: !!selectedId.value });
+}
+
+function closeMail() {
+  if (!selectedId.value) return;
+  const list = mailPath(filter.value);
+  // Came here from the list: step back in history; otherwise (direct link,
+  // other page before it) replace, so Back does not leave the app oddly.
+  if (router.options.history.state.back === list) router.back();
+  else navigateTo(list, { replace: true });
+}
+
+// Switching mailbox closes the open mail (but not the first mailbox load,
+// which would otherwise close a mail opened by direct link).
+watch(activeMailboxId, (_, oldBox) => {
+  if (oldBox != null && selectedId.value) navigateTo(mailPath(filter.value), { replace: true });
+});
 
 const { data: open, pending: openPending } = useAsyncData<MailDetail | null>(
   'open-mail',
@@ -31,7 +68,7 @@ watch(mails, async () => {
 });
 
 function select(id: number) {
-  selectedId.value = id;
+  openMail(id);
   const row = mails.value.find((m) => m.id === id);
   if (row && !row.read) {
     row.read = true;
@@ -43,7 +80,7 @@ const actionError = ref<string | null>(null);
 
 function dropRow(id: number) {
   mails.value = mails.value.filter((x) => x.id !== id);
-  if (selectedId.value === id) selectedId.value = null;
+  if (selectedId.value === id) closeMail();
 }
 
 const starBusy = ref(false);
@@ -144,7 +181,7 @@ async function destroy(id: number) {
         @spam="setSpam"
         @restore="restore"
         @destroy="destroy"
-        @close="selectedId = null"
+        @close="closeMail"
       />
     </div>
   </div>

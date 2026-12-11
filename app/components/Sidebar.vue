@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MailFilter } from '~/composables/useMail';
+import { mailPath, type MailFilter } from '~/composables/useMail';
 
 // open/closed state of the slide-in drawer on mobile (always visible on lg+)
 const open = defineModel<boolean>('open', { default: false });
@@ -19,15 +19,17 @@ const nav: { key: MailFilter; icon: string }[] = [
   { key: 'trash', icon: 'delete' },
 ];
 
-const isActive = (f: MailFilter) => route.path === '/' && filter.value === f;
+// the mail page serves /, /<folder> and /<folder>/<id>
+const onMailPage = computed(() => route.name === 'index');
+const isActive = (f: MailFilter) => onMailPage.value && filter.value === f;
 const badge = (f: MailFilter) =>
   f === 'inbox' ? activeMailbox.value?.unread : f === 'spam' ? activeMailbox.value?.spamUnread : 0;
 const onSettings = computed(() => route.path.startsWith('/settings'));
 
+// The folder is in the URL; the mail page sets `filter` from it.
 function go(f: MailFilter) {
-  filter.value = f;
   open.value = false;
-  if (route.path !== '/') navigateTo('/');
+  navigateTo(mailPath(f));
 }
 </script>
 

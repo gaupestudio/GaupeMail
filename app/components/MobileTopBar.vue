@@ -8,7 +8,7 @@ const { compose } = useMail();
     <button class="p-1.5 text-neutral-600 hover:bg-neutral-100" @click="$emit('menu')">
       <Icon name="menu" :size="22" />
     </button>
-    <span class="text-sm font-bold">GaupeMail</span>
+    <span class="text-sm font-bold">Gaupe Mail</span>
     <button
       class="ml-auto flex items-center gap-1 bg-brand-600 px-3 py-1.5 text-sm font-medium text-white active:scale-95"
       @click="compose()"

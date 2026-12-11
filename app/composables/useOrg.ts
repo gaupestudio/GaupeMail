@@ -12,7 +12,7 @@ export function useOrg() {
     return org.value;
   }
 
-  const orgName = computed(() => org.value.orgName || 'GaupeMail');
+  const orgName = computed(() => org.value.orgName || 'Gaupe Mail');
 
   return { org, orgName, fetchOrg };
 }

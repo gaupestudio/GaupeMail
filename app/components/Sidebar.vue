@@ -42,9 +42,9 @@ function go(f: MailFilter) {
     :class="open ? 'translate-x-0 shadow-2xl' : '-translate-x-full'"
   >
     <div class="flex items-center gap-2.5 px-5 pb-4 pt-5">
-      <span class="flex h-8 w-8 items-center justify-center bg-brand-600 text-sm font-black text-white">G</span>
+      <img src="~/assets/gaupemail_logo.svg" alt="" class="h-8 w-8 shrink-0">
       <div class="leading-tight">
-        <div class="text-[15px] font-bold tracking-tight">GaupeMail</div>
+        <div class="text-[15px] font-bold tracking-tight">Gaupe Mail</div>
         <div class="truncate text-[11px] text-neutral-400">{{ orgName }}</div>
       </div>
       <button class="ml-auto p-1 text-neutral-400 hover:bg-neutral-100 lg:hidden" @click="open = false">

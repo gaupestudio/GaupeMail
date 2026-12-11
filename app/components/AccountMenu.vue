@@ -3,8 +3,6 @@
 const { user, logout } = useAuth();
 const { activeMailbox, mailboxes, setMailbox, filter } = useMail();
 
-const { locale, locales, setLocale } = useI18n();
-
 const menuOpen = ref(false);
 watch(filter, () => (menuOpen.value = false));
 
@@ -48,13 +46,7 @@ const initials = computed(() => {
           <label class="flex items-center gap-2 px-3 py-2 text-sm text-neutral-600">
             <Icon name="language" :size="18" />
             <span class="sr-only">{{ $t('account.language') }}</span>
-            <select
-              :value="locale"
-              class="min-w-0 flex-1 border border-neutral-300 bg-white px-2 py-1 text-sm"
-              @change="setLocale(($event.target as HTMLSelectElement).value as typeof locale)"
-            >
-              <option v-for="l in locales" :key="l.code" :value="l.code">{{ l.name }}</option>
-            </select>
+            <LanguageSelect class="flex-1" />
           </label>
           <button class="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-neutral-600 transition hover:bg-neutral-100" @click="logout">
             <Icon name="logout" :size="18" /> {{ $t('account.signOut') }}

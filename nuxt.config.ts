@@ -29,23 +29,18 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'GaupeMail',
-      titleTemplate: (t?: string) => (t && t !== 'GaupeMail' ? `${t} · GaupeMail` : 'GaupeMail'),
+      title: 'Gaupe Mail',
+      titleTemplate: (t?: string) => (t && t !== 'Gaupe Mail' ? `${t} · Gaupe Mail` : 'Gaupe Mail'),
       meta: [
         { name: 'robots', content: 'noindex, nofollow' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       ],
       link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
         { rel: 'manifest', href: '/site.webmanifest' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block',
-        },
       ],
     },
   },
@@ -62,7 +57,7 @@ export default defineNuxtConfig({
     // Cloudflare Email Sending credentials are per-domain (stored on the Domain row).
     // WebAuthn / passkeys. rpId must match the browser hostname (no port/scheme).
     webauthnRpId: 'localhost',
-    webauthnRpName: 'GaupeMail',
+    webauthnRpName: 'Gaupe Mail',
     webauthnOrigin: 'http://localhost:3000',
     // Command that reads a raw message on stdin and prints `score/threshold`
     // (e.g. `spamc -c`). Empty disables spam filtering.

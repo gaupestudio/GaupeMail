@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
   }
 
   return {
-    orgName: (await getSetting('orgName')) || 'GaupeMail',
+    orgName: (await getSetting('orgName')) || 'Gaupe Mail',
     orgFooterHtml: await getSetting('orgFooterHtml'),
   };
 });

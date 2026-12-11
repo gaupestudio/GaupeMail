@@ -31,9 +31,9 @@ async function save() {
   <div class="flex min-h-screen items-center justify-center bg-neutral-50 px-4">
     <div class="w-full max-w-sm">
       <div class="mb-8 flex items-center gap-3">
-        <span class="flex h-10 w-10 items-center justify-center bg-brand-600 text-lg font-black text-white">G</span>
+        <img src="~/assets/gaupemail_logo.svg" alt="" class="h-10 w-10 shrink-0">
         <div>
-          <div class="text-xl font-bold tracking-tight">GaupeMail</div>
+          <div class="text-xl font-bold tracking-tight">Gaupe Mail</div>
           <div class="text-xs text-neutral-400">{{ t('setup.subtitle') }}</div>
         </div>
       </div>

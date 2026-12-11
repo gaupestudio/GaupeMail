@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="GaupeMail">
+  <title>GaupeMail</title>
+  <!-- Square "G" made of 13 triangles, each pulled in 1.2 units from its edges
+       so a small transparent gap shows between them. Lighter reds top-left. -->
+
+  <!-- top bar -->
+  <polygon points="10.9,9.2 46.4,9.2 26.1,24.4" fill="#f87171"/>
+  <polygon points="55.8,9.2 90.8,9.2 90.8,24.2" fill="#dc2626"/>
+  <polygon points="50.2,9.4 86.2,24.8 29.6,24.8" fill="#ef4444"/>
+
+  <!-- left side -->
+  <polygon points="9.2,10.9 24.5,26.2 9.2,55.2" fill="#e11d2e"/>
+  <polygon points="24.8,30.8 24.8,71.5 9.5,59.7" fill="#f87171"/>
+  <polygon points="9.2,62.5 24.2,74.1 9.2,89.1" fill="#dc2626"/>
+
+  <!-- bottom bar -->
+  <polygon points="10.9,90.8 26.2,75.5 55.2,90.8" fill="#b91c1c"/>
+  <polygon points="30.8,75.2 71.5,75.2 59.7,90.5" fill="#e11d2e"/>
+  <polygon points="62.5,90.8 74.1,75.8 89.1,90.8" fill="#991b1b"/>
+
+  <!-- right side -->
+  <polygon points="75.5,73.8 90.8,50.1 90.8,89.1" fill="#7f1d1d"/>
+  <polygon points="75.2,69.9 75.2,47.2 89.8,47.2" fill="#b91c1c"/>
+
+  <!-- crossbar -->
+  <polygon points="51.2,47.2 70.4,47.2 51.2,61.6" fill="#dc2626"/>
+  <polygon points="72.8,48.4 72.8,62.8 53.6,62.8" fill="#991b1b"/>
+</svg>

@@ -4,6 +4,7 @@ useHead({ htmlAttrs: { lang: locale } });
 </script>
 
 <template>
+  <BootLoader />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>

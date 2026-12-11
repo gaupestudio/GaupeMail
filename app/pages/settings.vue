@@ -19,7 +19,7 @@ const say = (e: any) => (err.value = e?.data?.message || e?.statusMessage || e?.
 const { fetchOrg } = useOrg();
 const { data: settings, refresh: rSettings } = useFetch<{ orgName: string; orgFooterHtml: string | null }>(
   '/api/settings',
-  { lazy: true, default: () => ({ orgName: 'GaupeMail', orgFooterHtml: null }) },
+  { lazy: true, default: () => ({ orgName: 'Gaupe Mail', orgFooterHtml: null }) },
 );
 const orgName = ref('');
 const orgFooter = ref('');
@@ -106,7 +106,7 @@ async function saveBox(id: number) {
 <template>
   <div class="mx-auto max-w-3xl px-5 py-8 sm:px-8">
     <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ t('settings.title') }}</h1>
-    <p class="mb-8 text-sm text-neutral-400">{{ t('settings.subtitle', { org: settings?.orgName || 'GaupeMail' }) }}</p>
+    <p class="mb-8 text-sm text-neutral-400">{{ t('settings.subtitle', { org: settings?.orgName || 'Gaupe Mail' }) }}</p>
 
     <Transition name="fade">
       <p v-if="err" class="mb-6 bg-brand-50 px-3 py-2 text-sm text-brand-700">{{ err }}</p>
@@ -266,14 +266,18 @@ async function saveBox(id: number) {
           <form class="flex flex-wrap items-center gap-2 border-t border-neutral-100 bg-neutral-50/60 p-3" @submit.prevent="addBox">
             <input v-model="nb.localPart" :placeholder="t('settings.mailboxes.localPart')" class="w-28 border border-neutral-300 px-3 py-1.5 text-sm" />
             <span class="text-sm text-neutral-400">@</span>
-            <select v-model="nb.domainId" class="border border-neutral-300 px-2 py-1.5 text-sm">
-              <option :value="0" disabled>{{ t('settings.mailboxes.domain') }}</option>
-              <option v-for="d in domains" :key="d.id" :value="d.id">{{ d.name }}</option>
-            </select>
-            <select v-model="nb.userId" class="border border-neutral-300 px-2 py-1.5 text-sm">
-              <option :value="0" disabled>{{ t('settings.mailboxes.ownerSelect') }}</option>
-              <option v-for="u in users" :key="u.id" :value="u.id">{{ u.name }}</option>
-            </select>
+            <Dropdown
+              v-model="nb.domainId"
+              class="w-44"
+              :placeholder="t('settings.mailboxes.domain')"
+              :options="(domains ?? []).map((d) => ({ value: d.id, label: d.name }))"
+            />
+            <Dropdown
+              v-model="nb.userId"
+              class="w-44"
+              :placeholder="t('settings.mailboxes.ownerSelect')"
+              :options="(users ?? []).map((u) => ({ value: u.id, label: u.name }))"
+            />
             <input v-model="nb.label" :placeholder="t('settings.mailboxes.senderNameOptional')" class="w-44 border border-neutral-300 px-3 py-1.5 text-sm" />
             <button class="bg-brand-600 px-4 py-1.5 text-sm font-medium text-white transition hover:bg-brand-700 active:scale-95">{{ t('settings.mailboxes.add') }}</button>
           </form>

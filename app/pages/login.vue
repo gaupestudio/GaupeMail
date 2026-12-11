@@ -58,10 +58,10 @@ onMounted(fetchMe);
 <template>
   <div class="flex min-h-screen items-center justify-center bg-neutral-50 px-4">
     <div class="w-full max-w-sm">
-      <div class="mb-8 flex items-center gap-3">
-        <span class="flex h-10 w-10 items-center justify-center bg-brand-600 text-lg font-black text-white">G</span>
+      <div class="mb-8 flex flex-col items-center gap-4 text-center">
+        <img src="~/assets/gaupemail_logo.svg" alt="" class="h-40 w-40">
         <div>
-          <div class="text-xl font-bold tracking-tight">GaupeMail</div>
+          <div class="text-xl font-bold tracking-tight">Gaupe Mail</div>
           <div class="text-xs text-neutral-400">{{ orgName }}</div>
         </div>
       </div>
@@ -111,6 +111,12 @@ onMounted(fetchMe);
           </div>
         </Transition>
       </div>
+
+      <label class="mt-4 flex items-center justify-center gap-1.5 text-sm text-neutral-500">
+        <Icon name="language" :size="18" />
+        <span class="sr-only">{{ t('account.language') }}</span>
+        <LanguageSelect />
+      </label>
     </div>
   </div>
 </template>

@@ -144,11 +144,11 @@ const tools = [
     <div class="flex-1 space-y-2.5 overflow-y-auto px-4 py-4">
       <label class="flex items-center gap-2 text-sm">
         <span class="w-12 shrink-0 text-neutral-400">{{ t('compose.from') }}</span>
-        <select v-model="fromId" class="min-w-0 flex-1 border border-neutral-300 px-2 py-1.5 text-sm">
-          <option v-for="b in mailboxes" :key="b.id" :value="b.id">
-            {{ b.label ? `${b.label} · ${b.address}` : b.address }}
-          </option>
-        </select>
+        <Dropdown
+          v-model="fromId"
+          class="flex-1"
+          :options="mailboxes.map((b) => ({ value: b.id, label: b.label ? `${b.label} · ${b.address}` : b.address }))"
+        />
       </label>
 
       <div class="flex items-center gap-2 text-sm">

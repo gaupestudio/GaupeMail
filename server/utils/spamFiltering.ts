@@ -6,8 +6,12 @@ export interface SpamResult {
   isSpam: boolean;
 }
 
-export async function checkSpamFiltering(raw: string): Promise<SpamResult | null> {
-  const command = useRuntimeConfig().spamAssassinFile;
+// Command from NUXT_SPAM_ASSASSIN_FILE (read from the environment directly so core
+// mail code also runs outside Nitro, e.g. in the test CLI).
+export async function checkSpamFiltering(
+  raw: string,
+  command = process.env.NUXT_SPAM_ASSASSIN_FILE ?? '',
+): Promise<SpamResult | null> {
   if (!command) return null;
 
   try {

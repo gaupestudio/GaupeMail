@@ -59,9 +59,8 @@ export default defineNuxtConfig({
     webauthnRpId: 'localhost',
     webauthnRpName: 'Gaupe Mail',
     webauthnOrigin: 'http://localhost:3000',
-    // Command that reads a raw message on stdin and prints `score/threshold`
-    // (e.g. `spamc -c`). Empty disables spam filtering.
-    spamAssassinFile: '',
+    // Spam filtering: NUXT_SPAM_ASSASSIN_FILE is read straight from the environment
+    // by server/utils/spamFiltering.ts so core mail code also runs outside Nitro.
     public: {
       appVersion: pkg.version,
       // GitHub repo checked for new releases (Settings → Version & updates).
